@@ -92,13 +92,17 @@ public class AuthController {
         LoginVo loginVo = IAuthStrategy.login(body, client, grantType);
 
         Long userId = LoginHelper.getUserId();
+        String brandSiteName = StringUtils.blankToDefault(
+            configService.selectConfigByKey("sys.brand.name"),
+            "MaoMaoAgent 智能工作台"
+        );
         scheduledExecutorService.schedule(() -> {
             messageService.publishMessage(
                 List.of(userId),
                 PushPayloadDTO.of(
                     PushTypeEnum.MESSAGE,
                     PushSourceEnum.BACKEND,
-                    DateUtils.getTodayHour(new Date()) + "好，欢迎登录 MaoMaoAgent 智能工作台",
+                    DateUtils.getTodayHour(new Date()) + "好，欢迎登录 " + brandSiteName,
                     null
                 )
             );

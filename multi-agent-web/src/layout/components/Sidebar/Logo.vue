@@ -2,13 +2,13 @@
   <div class="sidebar-logo-container" :class="{ collapse: collapse }">
     <transition :enter-active-class="animateConfig.logoAnimate.enter" mode="out-in">
       <router-link v-if="collapse" key="collapse" class="sidebar-logo-link" to="/">
-        <img v-if="logo" :src="logo" class="sidebar-logo" alt="MaoMaoAgent" />
+        <img v-if="logo" :src="logo" class="sidebar-logo" :alt="shortName" />
         <h1 v-else class="sidebar-title">
           {{ title }}
         </h1>
       </router-link>
       <router-link v-else key="expand" class="sidebar-logo-link" to="/">
-        <img v-if="logo" :src="logo" class="sidebar-logo" alt="MaoMaoAgent" />
+        <img v-if="logo" :src="logo" class="sidebar-logo" :alt="shortName" />
         <h1 class="sidebar-title">
           {{ title }}
         </h1>
@@ -19,8 +19,8 @@
 
 <script setup lang="ts">
 import animateConfig from '@/animate';
-import logo from '@/assets/logo/logo.png';
 import { NavTypeEnum } from '@/enums/NavTypeEnum';
+import { useBrandStore } from '@/store/modules/branding';
 import { useSettingsStore } from '@/store/modules/settings';
 
 defineProps({
@@ -30,7 +30,10 @@ defineProps({
   }
 });
 
-const title = import.meta.env.VITE_APP_LOGO_TITLE;
+const brandStore = useBrandStore();
+const logo = computed(() => brandStore.logoSrc);
+const title = computed(() => brandStore.siteName);
+const shortName = computed(() => brandStore.shortName);
 const settingsStore = useSettingsStore();
 const sideTheme = computed(() => settingsStore.sideTheme);
 const isTopNav = computed(() => settingsStore.navType === NavTypeEnum.TOP);

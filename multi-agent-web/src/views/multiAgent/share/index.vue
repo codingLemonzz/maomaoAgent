@@ -9,6 +9,7 @@ import {
   type SessionShareDetail
 } from '@/api/multiAgent/share';
 import type { Id, SessionFile } from '@/api/multiAgent/types';
+import { useBrandStore } from '@/store/modules/branding';
 import MessageContent from '../components/MessageContent.vue';
 import FilePreview from '../workspace/components/FilePreview.vue';
 import WorkspaceIcon from '../workspace/components/WorkspaceIcon.vue';
@@ -19,6 +20,7 @@ defineOptions({ name: 'MultiAgentShareView' });
 
 const route = useRoute();
 const router = useRouter();
+const brandStore = useBrandStore();
 const token = computed(() => String(route.params.token || ''));
 
 const loading = ref(true);
@@ -75,8 +77,8 @@ onMounted(() => void load());
   <div class="share-page">
     <header class="share-topbar">
       <div class="share-topbar-left">
-        <span class="share-brand-pill">MaoMaoAgent</span>
-        <strong>智能工作台</strong>
+        <span class="share-brand-pill">{{ brandStore.shortName }}</span>
+        <strong>{{ brandStore.siteName }}</strong>
         <span class="share-readonly-badge">企业内只读分享</span>
       </div>
       <div class="share-topbar-actions">

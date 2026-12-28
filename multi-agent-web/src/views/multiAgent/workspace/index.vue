@@ -20,6 +20,7 @@ import { listAvailableMain } from '@/api/multiAgent/agent';
 import type { FeedbackRating, FeedbackRecord } from '@/api/multiAgent/feedbackConstants';
 import * as memoryApi from '@/api/multiAgent/memory';
 import * as api from '@/api/multiAgent/session';
+import { useBrandStore } from '@/store/modules/branding';
 import { usePermissionStore } from '@/store/modules/permission';
 import { useUserStore } from '@/store/modules/user';
 import { saveBlob } from '@/utils/save';
@@ -57,6 +58,7 @@ import './dsh-theme.css';
 
 defineOptions({ name: 'MultiAgentWorkspace' });
 const router = useRouter();
+const brandStore = useBrandStore();
 const userStore = useUserStore();
 const permissionStore = usePermissionStore();
 const allowed = computed(
@@ -517,7 +519,8 @@ function exportMarkdown() {
 }
 function exportWord() {
   exportSessionToWord({
-    title: current.value?.title || 'MaoMaoAgent智能工作台报告',
+    title: current.value?.title || `${brandStore.siteName}报告`,
+    brandName: brandStore.siteName,
     agentName: currentAgent.value?.agentName,
     ownerName: nickname.value,
     messages: messages.value
@@ -525,7 +528,8 @@ function exportWord() {
 }
 function exportPdf() {
   const ok = exportSessionToPdf({
-    title: current.value?.title || 'MaoMaoAgent智能工作台报告',
+    title: current.value?.title || `${brandStore.siteName}报告`,
+    brandName: brandStore.siteName,
     agentName: currentAgent.value?.agentName,
     ownerName: nickname.value,
     messages: messages.value
@@ -1308,7 +1312,7 @@ onBeforeUnmount(() => {
   }
 });
 onMounted(async () => {
-  document.title = 'MaoMaoAgent 智能工作台';
+  document.title = brandStore.siteName;
   if (!allowed.value) return;
   void refreshMemoryCount();
   const [, available, discovered] = await Promise.all([

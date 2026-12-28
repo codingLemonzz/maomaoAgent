@@ -1,4 +1,4 @@
-import defaultSettings from '@/settings';
+import { useBrandStore } from '@/store/modules/branding';
 import { useSettingsStore } from '@/store/modules/settings';
 
 /**
@@ -6,9 +6,11 @@ import { useSettingsStore } from '@/store/modules/settings';
  */
 export const useDynamicTitle = () => {
   const settingsStore = useSettingsStore();
-  if (settingsStore.dynamicTitle) {
-    document.title = settingsStore.title + ' - ' + import.meta.env.VITE_APP_TITLE;
+  const brandStore = useBrandStore();
+  const appTitle = brandStore.siteName;
+  if (settingsStore.dynamicTitle && settingsStore.title) {
+    document.title = settingsStore.title + ' - ' + appTitle;
   } else {
-    document.title = defaultSettings.title as string;
+    document.title = appTitle;
   }
 };

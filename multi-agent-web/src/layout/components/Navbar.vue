@@ -10,7 +10,7 @@
         />
       </div>
       <router-link v-else-if="showLogo" to="/" class="navtop-logo-shell">
-        <img :src="appLogo" class="navtop-logo-icon" alt="logo" />
+        <img :src="appLogo" class="navtop-logo-icon" :alt="brandStore.shortName" />
       </router-link>
 
       <div class="nav-context">
@@ -98,11 +98,11 @@
 <script setup lang="ts">
 import type { ElMessageBoxOptions } from 'element-plus';
 import { CaretBottom } from '@element-plus/icons-vue';
-import appLogo from '@/assets/logo/logo.png';
 import { NavTypeEnum } from '@/enums/NavTypeEnum';
 import tab from '@/plugins/tab';
 import router from '@/router';
 import { useAppStore } from '@/store/modules/app';
+import { useBrandStore } from '@/store/modules/branding';
 import { useNoticeStore } from '@/store/modules/notice';
 import { useSettingsStore } from '@/store/modules/settings';
 import { useUserStore } from '@/store/modules/user';
@@ -111,6 +111,8 @@ import TopBar from './TopBar/index.vue';
 import SearchMenu from './TopBar/search.vue';
 
 const appStore = useAppStore();
+const brandStore = useBrandStore();
+const appLogo = computed(() => brandStore.logoSrc);
 const userStore = useUserStore();
 const settingsStore = useSettingsStore();
 const noticeStore = storeToRefs(useNoticeStore());

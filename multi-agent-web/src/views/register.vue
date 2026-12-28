@@ -1,13 +1,13 @@
 <template>
   <main class="auth-page">
     <div class="auth-shell">
-      <section class="auth-brand" aria-label="MaoMaoAgent 智能工作台">
+      <section class="auth-brand" :aria-label="brandStore.siteName">
         <div class="brand-header">
-          <img :src="logo" class="brand-logo" alt="MaoMaoAgent" />
-          <span>MaoMaoAgent 智能工作台</span>
+          <img :src="brandStore.logoSrc" class="brand-logo" :alt="brandStore.shortName" />
+          <span>{{ brandStore.siteName }}</span>
         </div>
         <div class="brand-copy">
-          <p class="eyebrow">MAOMAO AI WORKSPACE</p>
+          <p v-if="brandStore.subtitle" class="eyebrow">{{ brandStore.subtitle }}</p>
           <h1>
             让每一份灵感，
             <br />
@@ -49,7 +49,7 @@
       >
         <div class="form-heading">
           <p class="eyebrow">开始新的协作</p>
-          <h2>注册 MaoMaoAgent 智能工作台</h2>
+          <h2>注册 {{ brandStore.siteName }}</h2>
           <p>创建账号，拥有你的专属 AI 工作空间。</p>
         </div>
         <el-form-item label="用户名" prop="username">
@@ -95,8 +95,9 @@ import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import type { RegisterForm } from '@/api/types';
 import { register } from '@/api/login';
-import logo from '@/assets/logo/logo.png';
+import { useBrandStore } from '@/store/modules/branding';
 
+const brandStore = useBrandStore();
 const router = useRouter();
 const { t } = useI18n();
 const registerForm = ref<RegisterForm>({

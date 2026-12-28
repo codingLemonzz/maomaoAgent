@@ -10,6 +10,7 @@ export interface ExportableMessage {
 
 export interface ExportSessionOptions {
   title: string;
+  brandName?: string;
   agentName?: string;
   ownerName?: string;
   messages: ExportableMessage[];
@@ -31,6 +32,7 @@ function safeFileName(raw: string): string {
 
 /** 构建兼顾 Word (.doc) 与打印 PDF 的干净排版 HTML 文档。 */
 export function buildSessionReportHtml(options: ExportSessionOptions): string {
+  const brandName = escapeHtml(options.brandName || 'MaoMaoAgent 智能工作台');
   const title = escapeHtml(options.title || 'AI 工作台会话报告');
   const exportedAt = new Date().toLocaleString('zh-CN', { hour12: false });
   const metaParts = [
@@ -161,7 +163,7 @@ export function buildSessionReportHtml(options: ExportSessionOptions): string {
 </head>
 <body>
   <header class="doc-header">
-    <div class="doc-brand">MaoMaoAgent 智能工作台 · 导出报告</div>
+    <div class="doc-brand">${brandName} · 导出报告</div>
     <h1 class="doc-title">${title}</h1>
     <div class="doc-meta">${metaParts.join(' &nbsp;|&nbsp; ')}</div>
   </header>

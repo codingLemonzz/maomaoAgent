@@ -19,6 +19,7 @@ import plugins from './plugins/index';
 import './permission';
 import router from './router';
 import store from './store';
+import { useBrandStore } from './store/modules/branding';
 
 VxeUI.setConfig({
   zIndex: 999999
@@ -31,6 +32,9 @@ const app = createApp(App);
 app.use(HighLight);
 app.use(ElementIcons);
 app.use(store);
+const brandStore = useBrandStore();
+brandStore.applyFavicon();
+void brandStore.loadPublicBranding();
 app.use(router);
 app.use(i18n);
 app.use(VxeUIPlugin);

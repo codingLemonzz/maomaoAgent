@@ -227,8 +227,9 @@ insert into sys_menu values(1761400000000000103, '部门管理', 176140000000000
 insert into sys_menu values(1761400000000000104, '岗位管理', 1761400000000000001, 5, 'post', 'system/post/index', '', 'N', 'Y', 'C', '0', '0', 'system:post:list', 'post', '', '', 1761000000000000103, 1761100000000000001, sysdate(), null, null, '岗位管理菜单');
 insert into sys_menu values(1761400000000000105, '字典管理', 1761400000000000001, 6, 'dict', 'system/dict/index', '', 'N', 'Y', 'C', '0', '0', 'system:dict:list', 'dict', '', '', 1761000000000000103, 1761100000000000001, sysdate(), null, null, '字典管理菜单');
 insert into sys_menu values(1761400000000000106, '参数设置', 1761400000000000001, 7, 'config', 'system/config/index', '', 'N', 'Y', 'C', '0', '0', 'system:config:list', 'edit', '', '', 1761000000000000103, 1761100000000000001, sysdate(), null, null, '参数设置菜单');
-insert into sys_menu values(1761400000000000107, '通知公告', 1761400000000000001, 8, 'notice', 'system/notice/index', '', 'N', 'Y', 'C', '0', '0', 'system:notice:list', 'message', '', '', 1761000000000000103, 1761100000000000001, sysdate(), null, null, '通知公告菜单');
-insert into sys_menu values(1761400000000000108, '日志管理', 1761400000000000001, 9, 'log', '', '', 'N', 'Y', 'M', '0', '0', '', 'log', '', '', 1761000000000000103, 1761100000000000001, sysdate(), null, null, '日志管理菜单');
+insert into sys_menu values(1761400000000000140, '品牌与外观', 1761400000000000001, 8, 'branding', 'system/branding/index', '', 'N', 'Y', 'C', '0', '0', 'system:branding:list', 'theme', '', '', 1761000000000000103, 1761100000000000001, sysdate(), null, null, '一键修改系统Logo与项目名称');
+insert into sys_menu values(1761400000000000107, '通知公告', 1761400000000000001, 9, 'notice', 'system/notice/index', '', 'N', 'Y', 'C', '0', '0', 'system:notice:list', 'message', '', '', 1761000000000000103, 1761100000000000001, sysdate(), null, null, '通知公告菜单');
+insert into sys_menu values(1761400000000000108, '日志管理', 1761400000000000001, 10, 'log', '', '', 'N', 'Y', 'M', '0', '0', '', 'log', '', '', 1761000000000000103, 1761100000000000001, sysdate(), null, null, '日志管理菜单');
 insert into sys_menu values(1761400000000000109, '在线用户', 1761400000000000002, 1, 'online', 'monitor/online/index', '', 'N', 'Y', 'C', '0', '0', 'monitor:online:list', 'online', '', '', 1761000000000000103, 1761100000000000001, sysdate(), null, null, '在线用户菜单');
 insert into sys_menu values(1761400000000000113, '缓存监控', 1761400000000000002, 5, 'cache', 'monitor/cache/index', '', 'N', 'Y', 'C', '0', '0', 'monitor:cache:list', 'redis', '', '', 1761000000000000103, 1761100000000000001, sysdate(), null, null, '缓存监控菜单');
 insert into sys_menu values(1761400000000000123, '客户端管理', 1761400000000000001, 11, 'client', 'system/client/index', '', 'N', 'Y', 'C', '0', '0', 'system:client:list', 'international', '', '', 1761000000000000103, 1761100000000000001, sysdate(), null, null, '客户端管理菜单');
@@ -322,6 +323,9 @@ insert into sys_menu values(1761400000000001062, '客户端管理新增', 176140
 insert into sys_menu values(1761400000000001063, '客户端管理修改', 1761400000000000123, 3, '#', '', '', 'N', 'Y', 'F', '0', '0', 'system:client:edit', '#', '', '', 1761000000000000103, 1761100000000000001, sysdate(), null, null, '');
 insert into sys_menu values(1761400000000001064, '客户端管理删除', 1761400000000000123, 4, '#', '', '', 'N', 'Y', 'F', '0', '0', 'system:client:remove', '#', '', '', 1761000000000000103, 1761100000000000001, sysdate(), null, null, '');
 insert into sys_menu values(1761400000000001065, '客户端管理导出', 1761400000000000123, 5, '#', '', '', 'N', 'Y', 'F', '0', '0', 'system:client:export', '#', '', '', 1761000000000000103, 1761100000000000001, sysdate(), null, null, '');
+-- 品牌与外观按钮
+insert into sys_menu values(1761400000000001070, '品牌配置查询', 1761400000000000140, 1, '#', '', '', 'N', 'Y', 'F', '0', '0', 'system:branding:query', '#', '', '', 1761000000000000103, 1761100000000000001, sysdate(), null, null, '');
+insert into sys_menu values(1761400000000001071, '品牌配置修改', 1761400000000000140, 2, '#', '', '', 'N', 'Y', 'F', '0', '0', 'system:branding:edit', '#', '', '', 1761000000000000103, 1761100000000000001, sysdate(), null, null, '');
 -- ----------------------------
 -- 6、用户和角色关联表  用户N-1角色
 -- ----------------------------
@@ -625,6 +629,11 @@ create table sys_config (
 insert into sys_config values(1761700000000000001, '用户管理-账号初始密码', 'sys.user.initPassword', '123456', 'Y', 1761000000000000103, 1761100000000000001, sysdate(), null, null, '初始化密码 123456');
 insert into sys_config values(1761700000000000002, '账号自助-是否开启用户注册功能', 'sys.account.registerUser', 'false', 'Y', 1761000000000000103, 1761100000000000001, sysdate(), null, null, '是否开启注册用户功能（true开启，false关闭）');
 insert into sys_config values(1761700000000000003, 'OSS预览列表资源开关', 'sys.oss.previewListResource', 'true', 'Y', 1761000000000000103, 1761100000000000001, sysdate(), null, null, 'true:开启, false:关闭');
+insert into sys_config values(1761700000000000010, '品牌外观-项目名称', 'sys.brand.name', 'MaoMaoAgent 智能工作台', 'Y', 1761000000000000103, 1761100000000000001, sysdate(), null, null, '站点品牌与外观配置');
+insert into sys_config values(1761700000000000011, '品牌外观-项目简称', 'sys.brand.shortName', 'MaoMaoAgent', 'Y', 1761000000000000103, 1761100000000000001, sysdate(), null, null, '站点品牌与外观配置');
+insert into sys_config values(1761700000000000012, '品牌外观-英文副标语', 'sys.brand.subtitle', 'MAOMAO AI WORKSPACE', 'Y', 1761000000000000103, 1761100000000000001, sysdate(), null, null, '站点品牌与外观配置');
+insert into sys_config values(1761700000000000013, '品牌外观-自定义Logo文件', 'sys.brand.logoFile', '', 'Y', 1761000000000000103, 1761100000000000001, sysdate(), null, null, '站点品牌与外观配置');
+insert into sys_config values(1761700000000000014, '品牌外观-Logo版本号', 'sys.brand.logoVersion', '', 'Y', 1761000000000000103, 1761100000000000001, sysdate(), null, null, '站点品牌与外观配置');
 
 
 -- ----------------------------

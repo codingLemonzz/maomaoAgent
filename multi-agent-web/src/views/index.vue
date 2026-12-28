@@ -2,8 +2,8 @@
   <main class="dashboard" :aria-busy="loading">
     <header class="overview-header">
       <div>
-        <p class="eyebrow">MAOMAO AI WORKSPACE</p>
-        <h1>MaoMaoAgent 智能工作台 · 运营数据概览</h1>
+        <p v-if="brandStore.subtitle" class="eyebrow">{{ brandStore.subtitle }}</p>
+        <h1>{{ brandStore.siteName }} · 运营数据概览</h1>
         <p class="header-note">洞察协作效率，掌握平台运行与资源使用情况</p>
       </div>
       <div class="header-actions">
@@ -170,8 +170,10 @@ import { init, use, type ECharts, type EChartsCoreOption } from 'echarts/core';
 import { CanvasRenderer } from 'echarts/renderers';
 import { computed, nextTick, onActivated, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { getDashboardOverview, type DashboardOverview } from '@/api/multiAgent/dashboard';
+import { useBrandStore } from '@/store/modules/branding';
 
 use([BarChart, LineChart, PieChart, GridComponent, LegendComponent, TooltipComponent, CanvasRenderer]);
+const brandStore = useBrandStore();
 const days = ref(14);
 const overview = ref<DashboardOverview>();
 const loading = ref(false);
