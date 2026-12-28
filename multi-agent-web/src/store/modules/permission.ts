@@ -65,9 +65,12 @@ export const usePermissionStore = defineStore('permission', () => {
     asyncRoutes.forEach(route => {
       router.addRoute(route);
     });
+    const workspaceSidebarEntry: RouteRecordRaw[] = auth.hasPermi('multiAgent:session:use')
+      ? ([{ path: '/workspace', name: 'SidebarWorkspaceEntry', meta: { title: 'AI工作台', icon: 'message' } }] as RouteRecordRaw[])
+      : [];
     setRoutes(rewriteRoutes);
-    setSidebarRouters(constantRoutes.concat(sidebarRoutes));
-    setDefaultRoutes(sidebarRoutes);
+    setSidebarRouters(constantRoutes.concat(workspaceSidebarEntry, sidebarRoutes));
+    setDefaultRoutes(workspaceSidebarEntry.concat(sidebarRoutes));
     setTopbarRoutes(defaultRoutes);
     // 路由name重复检查
     duplicateRouteChecker(asyncRoutes, sidebarRoutes);
