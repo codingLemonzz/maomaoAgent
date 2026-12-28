@@ -29,17 +29,23 @@
 
 ## 界面预览
 
-| AI 智能工作台（多主脑切换 / 个人记忆 / 无痕会话） | 管理后台首页（运营数据概览与趋势大盘） |
-| :---: | :---: |
-| ![AI 智能工作台](docs/screenshots/workspace.png) | ![运营数据概览](docs/screenshots/dashboard.png) |
+#### 1. AI 智能工作台（多主脑切换 / 个人记忆 / 无痕会话）
+![AI 智能工作台](docs/screenshots/workspace.png)
 
-| 多 Agent 编排、4 级权限与对外发布（A2A / SSE / MCP） | Token 消耗与成本统计（按部门 / 用户 / 模型多维分析） |
-| :---: | :---: |
-| ![多 Agent 管理](docs/screenshots/agent-manage.png) | ![Token 消耗统计](docs/screenshots/usage.png) |
+#### 2. 管理后台首页（运营数据概览与趋势大盘）
+![运营数据概览](docs/screenshots/dashboard.png)
 
-| 系统品牌与外观定制（手动拖拽裁剪 Logo / 实时多场景预览） | 统一登录入口（支持动态品牌名称与 Logo） |
-| :---: | :---: |
-| ![品牌与外观定制](docs/screenshots/branding.png) | ![统一登录入口](docs/screenshots/login.png) |
+#### 3. 多 Agent 编排、4 级权限与对外发布（A2A / SSE / MCP）
+![多 Agent 管理](docs/screenshots/agent-manage.png)
+
+#### 4. Token 消耗与成本统计（按部门 / 用户 / 模型多维分析）
+![Token 消耗统计](docs/screenshots/usage.png)
+
+#### 5. 系统品牌与外观定制（手动拖拽裁剪 Logo / 实时多场景预览）
+![品牌与外观定制](docs/screenshots/branding.png)
+
+#### 6. 统一登录入口（支持动态品牌名称与 Logo）
+![统一登录入口](docs/screenshots/login.png)
 
 ---
 

@@ -28,17 +28,23 @@ It combines two proven foundations in a clean **Control Plane + Execution Plane*
 
 ## Screenshots
 
-| AI Workbench (Multi-Main-Agent / Personal Memory / Incognito) | Operations Dashboard (Trends & Resource Overview) |
-| :---: | :---: |
-| ![AI Workbench](docs/screenshots/workspace.png) | ![Operations Dashboard](docs/screenshots/dashboard.png) |
+#### 1. AI Workbench (Multi-Main-Agent / Personal Memory / Incognito)
+![AI Workbench](docs/screenshots/workspace.png)
 
-| Multi-Agent Governance & Publishing (A2A / SSE / MCP) | Token Usage & Cost Analytics (Dept / User / Model) |
-| :---: | :---: |
-| ![Multi-Agent Governance](docs/screenshots/agent-manage.png) | ![Token Usage Analytics](docs/screenshots/usage.png) |
+#### 2. Operations Dashboard (Trends & Resource Overview)
+![Operations Dashboard](docs/screenshots/dashboard.png)
 
-| One-Click Branding & Manual Drag-Crop Logo | Unified Login Portal (Dynamic Branding) |
-| :---: | :---: |
-| ![Branding & Appearance](docs/screenshots/branding.png) | ![Login Page](docs/screenshots/login.png) |
+#### 3. Multi-Agent Governance & Publishing (A2A / SSE / MCP)
+![Multi-Agent Governance](docs/screenshots/agent-manage.png)
+
+#### 4. Token Usage & Cost Analytics (Dept / User / Model)
+![Token Usage Analytics](docs/screenshots/usage.png)
+
+#### 5. One-Click Branding & Manual Drag-Crop Logo
+![Branding & Appearance](docs/screenshots/branding.png)
+
+#### 6. Unified Login Portal (Dynamic Branding)
+![Login Page](docs/screenshots/login.png)
 
 ---
 
