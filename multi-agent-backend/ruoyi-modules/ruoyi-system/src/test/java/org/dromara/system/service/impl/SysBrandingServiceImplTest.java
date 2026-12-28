@@ -139,4 +139,54 @@ class SysBrandingServiceImplTest {
         assertThrows(ServiceException.class, () ->
             service.uploadLogo(new MockMultipartFile("file", "big.png", "image/png", new byte[2 * 1024 * 1024 + 1])));
     }
+
+    @Test
+    void writeMethodsReturnFreshValuesEvenWhenTransactionCacheIsStillStale() {
+        // 模拟 Spring 事务提交前 @CachePut 尚未刷入 Redis（selectConfigByKey 仍返回旧缓存值）
+        ISysConfigService staleCacheConfig = mock(ISysConfigService.class);
+        SysConfigMapper mapper = mock(SysConfigMapper.class);
+        Map<String, SysConfig> db = new HashMap<>();
+
+        when(staleCacheConfig.selectConfigByKey(anyString())).thenReturn("");
+        when(staleCacheConfig.insertConfig(any(SysConfigBo.class))).thenAnswer(inv -> {
+            SysConfigBo bo = inv.getArgument(0);
+            SysConfig cfg = new SysConfig();
+            cfg.setConfigId(idSeq++);
+            cfg.setConfigKey(bo.getConfigKey());
+            cfg.setConfigValue(bo.getConfigValue());
+            db.put(bo.getConfigKey(), cfg);
+            return bo.getConfigValue();
+        });
+        when(staleCacheConfig.updateConfig(any(SysConfigBo.class))).thenAnswer(inv -> {
+            SysConfigBo bo = inv.getArgument(0);
+            db.get(bo.getConfigKey()).setConfigValue(bo.getConfigValue());
+            return bo.getConfigValue();
+        });
+
+        SysBrandingServiceImpl txService = new SysBrandingServiceImpl(staleCacheConfig, mapper) {
+            @Override
+            protected SysConfig findConfigByKey(String key) {
+                return db.get(key);
+            }
+        };
+        txService.setStorageBaseDir(tempDir.toString());
+
+        SysBrandingBo bo = new SysBrandingBo();
+        bo.setSiteName("星河工作台");
+        bo.setShortName("StarAgent");
+        bo.setSubtitle("STAR WORKSPACE");
+        SysBrandingVo saved = txService.updateBranding(bo);
+        assertEquals("星河工作台", saved.getSiteName());
+
+        byte[] png = new byte[]{(byte) 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x00, 0x00, 0x00, 0x0D};
+        SysBrandingVo uploaded = txService.uploadLogo(new MockMultipartFile("file", "new.png", "image/png", png));
+        assertTrue(uploaded.getHasCustomLogo());
+        assertTrue(uploaded.getLogoUrl().startsWith("/system/branding/logo?v="));
+        assertEquals("星河工作台", uploaded.getSiteName());
+
+        SysBrandingVo reset = txService.resetAll();
+        assertFalse(reset.getHasCustomLogo());
+        assertEquals("", reset.getLogoUrl());
+        assertEquals(SysBrandingServiceImpl.DEFAULT_SITE_NAME, reset.getSiteName());
+    }
 }

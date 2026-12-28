@@ -69,34 +69,9 @@ public class SysBrandingServiceImpl implements ISysBrandingService {
         String rawSiteName = configService.selectConfigByKey(KEY_SITE_NAME);
         String rawShortName = configService.selectConfigByKey(KEY_SHORT_NAME);
         String rawSubtitle = configService.selectConfigByKey(KEY_SUBTITLE);
-        boolean initialized = StringUtils.isNotBlank(rawSiteName) || StringUtils.isNotBlank(rawShortName);
-        String siteName = StringUtils.isBlank(rawSiteName) ? DEFAULT_SITE_NAME : rawSiteName.strip();
-        String shortName = StringUtils.isBlank(rawShortName) ? DEFAULT_SHORT_NAME : rawShortName.strip();
-        String subtitle = initialized
-            ? (rawSubtitle == null ? "" : rawSubtitle.strip())
-            : (StringUtils.isBlank(rawSubtitle) ? DEFAULT_SUBTITLE : rawSubtitle.strip());
         String logoFile = StringUtils.blankToDefault(configService.selectConfigByKey(KEY_LOGO_FILE), "").strip();
         String logoVersion = StringUtils.blankToDefault(configService.selectConfigByKey(KEY_LOGO_VERSION), "").strip();
-
-        boolean hasCustomLogo = false;
-        String logoUrl = "";
-        if (ALLOWED_FILES.contains(logoFile)) {
-            Path target = resolveBrandingDir().resolve(logoFile).normalize();
-            if (Files.isRegularFile(target)) {
-                hasCustomLogo = true;
-                String ver = StringUtils.isNotBlank(logoVersion) ? logoVersion : "1";
-                logoUrl = "/system/branding/logo?v=" + ver;
-            }
-        }
-
-        SysBrandingVo vo = new SysBrandingVo();
-        vo.setSiteName(siteName);
-        vo.setShortName(shortName);
-        vo.setSubtitle(subtitle);
-        vo.setHasCustomLogo(hasCustomLogo);
-        vo.setLogoUrl(logoUrl);
-        vo.setLogoVersion(hasCustomLogo ? logoVersion : "");
-        return vo;
+        return buildBrandingVo(rawSiteName, rawShortName, rawSubtitle, logoFile, logoVersion);
     }
 
     @Override
@@ -111,7 +86,10 @@ public class SysBrandingServiceImpl implements ISysBrandingService {
         upsertConfig(KEY_SITE_NAME, "品牌外观-项目名称", siteName);
         upsertConfig(KEY_SHORT_NAME, "品牌外观-项目简称", shortName);
         upsertConfig(KEY_SUBTITLE, "品牌外观-英文副标语", subtitle);
-        return getPublicBranding();
+        // 避免在事务提交前读取延迟刷新的 Redis 缓存，直接组合当前写入值与最新 Logo 状态返回
+        String logoFile = readFreshConfigValue(KEY_LOGO_FILE);
+        String logoVersion = readFreshConfigValue(KEY_LOGO_VERSION);
+        return buildBrandingVo(siteName, shortName, subtitle, logoFile, logoVersion);
     }
 
     @Override
@@ -161,7 +139,13 @@ public class SysBrandingServiceImpl implements ISysBrandingService {
         String version = String.valueOf(System.currentTimeMillis());
         upsertConfig(KEY_LOGO_FILE, "品牌外观-自定义Logo文件", fileName);
         upsertConfig(KEY_LOGO_VERSION, "品牌外观-Logo版本号", version);
-        return getPublicBranding();
+        return buildBrandingVo(
+            readFreshConfigValue(KEY_SITE_NAME),
+            readFreshConfigValue(KEY_SHORT_NAME),
+            readFreshConfigValue(KEY_SUBTITLE),
+            fileName,
+            version
+        );
     }
 
     @Override
@@ -177,17 +161,72 @@ public class SysBrandingServiceImpl implements ISysBrandingService {
         }
         upsertConfig(KEY_LOGO_FILE, "品牌外观-自定义Logo文件", "");
         upsertConfig(KEY_LOGO_VERSION, "品牌外观-Logo版本号", "");
-        return getPublicBranding();
+        return buildBrandingVo(
+            readFreshConfigValue(KEY_SITE_NAME),
+            readFreshConfigValue(KEY_SHORT_NAME),
+            readFreshConfigValue(KEY_SUBTITLE),
+            "",
+            ""
+        );
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
     public SysBrandingVo resetAll() {
-        resetLogo();
+        Path dir = resolveBrandingDir();
+        for (String candidate : ALLOWED_FILES) {
+            try {
+                Files.deleteIfExists(dir.resolve(candidate).normalize());
+            } catch (IOException e) {
+                log.warn("清理历史 Logo 文件失败: {}", candidate, e);
+            }
+        }
+        upsertConfig(KEY_LOGO_FILE, "品牌外观-自定义Logo文件", "");
+        upsertConfig(KEY_LOGO_VERSION, "品牌外观-Logo版本号", "");
         upsertConfig(KEY_SITE_NAME, "品牌外观-项目名称", DEFAULT_SITE_NAME);
         upsertConfig(KEY_SHORT_NAME, "品牌外观-项目简称", DEFAULT_SHORT_NAME);
         upsertConfig(KEY_SUBTITLE, "品牌外观-英文副标语", DEFAULT_SUBTITLE);
-        return getPublicBranding();
+        return buildBrandingVo(DEFAULT_SITE_NAME, DEFAULT_SHORT_NAME, DEFAULT_SUBTITLE, "", "");
+    }
+
+    private SysBrandingVo buildBrandingVo(String rawSiteName, String rawShortName, String rawSubtitle,
+                                          String rawLogoFile, String rawLogoVersion) {
+        boolean initialized = StringUtils.isNotBlank(rawSiteName) || StringUtils.isNotBlank(rawShortName);
+        String siteName = StringUtils.isBlank(rawSiteName) ? DEFAULT_SITE_NAME : rawSiteName.strip();
+        String shortName = StringUtils.isBlank(rawShortName) ? DEFAULT_SHORT_NAME : rawShortName.strip();
+        String subtitle = initialized
+            ? (rawSubtitle == null ? "" : rawSubtitle.strip())
+            : (StringUtils.isBlank(rawSubtitle) ? DEFAULT_SUBTITLE : rawSubtitle.strip());
+        String logoFile = rawLogoFile == null ? "" : rawLogoFile.strip();
+        String logoVersion = rawLogoVersion == null ? "" : rawLogoVersion.strip();
+
+        boolean hasCustomLogo = false;
+        String logoUrl = "";
+        if (ALLOWED_FILES.contains(logoFile)) {
+            Path target = resolveBrandingDir().resolve(logoFile).normalize();
+            if (Files.isRegularFile(target)) {
+                hasCustomLogo = true;
+                String ver = StringUtils.isNotBlank(logoVersion) ? logoVersion : "1";
+                logoUrl = "/system/branding/logo?v=" + ver;
+            }
+        }
+
+        SysBrandingVo vo = new SysBrandingVo();
+        vo.setSiteName(siteName);
+        vo.setShortName(shortName);
+        vo.setSubtitle(subtitle);
+        vo.setHasCustomLogo(hasCustomLogo);
+        vo.setLogoUrl(logoUrl);
+        vo.setLogoVersion(hasCustomLogo ? logoVersion : "");
+        return vo;
+    }
+
+    private String readFreshConfigValue(String key) {
+        SysConfig record = findConfigByKey(key);
+        if (record == null || record.getConfigValue() == null) {
+            return "";
+        }
+        return record.getConfigValue().strip();
     }
 
     @Override
