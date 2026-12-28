@@ -1,0 +1,32 @@
+# OS & IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+
+# Secrets & local overrides
+.env
+.env.local
+.env.*.local
+
+# Logs & temp
+logs/
+*.log
+*.tmp
+tmp/
+
+# Java / Maven
+**/target/
+**/.flattened-pom.xml
+*.jar
+*.war
+
+# Node / Python Runtime
+**/node_modules/
+**/.runtime/
+**/.test-*
+**/dist/
+**/dist-ssr/
+*.tsbuildinfo
+.pnpm-store/

@@ -1,0 +1,47 @@
+# 本地启动：--spring.profiles.active=dev,local（默认全部指向 127.0.0.1，可通过环境变量覆盖）
+captcha:
+  enable: false
+
+spring:
+  data:
+    redis:
+      host: ${MULTI_AGENT_REDIS_HOST:127.0.0.1}
+      port: ${MULTI_AGENT_REDIS_PORT:6379}
+      database: ${MULTI_AGENT_REDIS_DB:0}
+      password: ${MULTI_AGENT_REDIS_PASSWORD:}
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 110MB
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    dynamic:
+      primary: master
+      strict: true
+      datasource:
+        master:
+          type: ${spring.datasource.type}
+          driverClassName: com.mysql.cj.jdbc.Driver
+          url: ${MULTI_AGENT_DB_URL:jdbc:mysql://127.0.0.1:3306/multi_agent_service?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true}
+          username: ${MULTI_AGENT_DB_USERNAME:root}
+          password: ${MULTI_AGENT_DB_PASSWORD:123456}
+
+multi-agent:
+  control-plane:
+    internal-base-url: ${MULTI_AGENT_CONTROL_PLANE_URL:http://127.0.0.1:8080}
+  gateway:
+    base-url: ${MULTI_AGENT_GATEWAY_BASE_URL:http://127.0.0.1:8787}
+    jwt-secret: ${MULTI_AGENT_JWT_SECRET:dev-multi-agent-internal-jwt-secret-change-me-32bytes}
+    jwt-ttl-seconds: ${MULTI_AGENT_JWT_TTL_SECONDS:1800}
+    chat-timeout-seconds: ${MULTI_AGENT_CHAT_TIMEOUT_SECONDS:1800}
+  file:
+    # 支持 local（开箱即用，无需 MinIO）或 oss（配合本地 MinIO 127.0.0.1:9000）
+    storage-mode: ${MULTI_AGENT_FILE_STORAGE_MODE:local}
+    oss-config-key: ${MULTI_AGENT_OSS_CONFIG_KEY:minio}
+    local-storage-dir: ${MULTI_AGENT_FILE_DIR:${java.io.tmpdir}/multi-agent-files}
+
+mybatis-encryptor:
+  enable: false
+
+warm-flow:
+  timer-enabled: false

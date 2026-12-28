@@ -1,0 +1,74 @@
+FROM docker.m.daocloud.io/library/python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PIP_NO_CACHE_DIR=1 \
+    LANG=C.UTF-8 \
+    LC_ALL=C.UTF-8 \
+    XDG_CONFIG_HOME=/tmp/.config \
+    XDG_CACHE_HOME=/tmp/.cache \
+    MPLCONFIGDIR=/tmp/matplotlib
+
+# 使用清华镜像源安装中文字体、LibreOffice 办公套件及 PDF 渲染工具
+RUN set -eux; \
+    if [ -f /etc/apt/sources.list.d/debian.sources ]; then \
+      sed -i 's|http://deb.debian.org|https://mirrors.tuna.tsinghua.edu.cn|g; s|https://deb.debian.org|https://mirrors.tuna.tsinghua.edu.cn|g; s|http://security.debian.org|https://mirrors.tuna.tsinghua.edu.cn|g' /etc/apt/sources.list.d/debian.sources; \
+    elif [ -f /etc/apt/sources.list ]; then \
+      sed -i 's|http://deb.debian.org|https://mirrors.tuna.tsinghua.edu.cn|g; s|http://security.debian.org|https://mirrors.tuna.tsinghua.edu.cn|g' /etc/apt/sources.list; \
+    fi; \
+    apt-get update; \
+    DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+      fontconfig \
+      fonts-noto-cjk \
+      fonts-wqy-zenhei \
+      fonts-dejavu-core \
+      libreoffice-writer \
+      libreoffice-calc \
+      libreoffice-impress \
+      poppler-utils \
+      ca-certificates; \
+    fc-cache -fv; \
+    apt-get clean; \
+    rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
+
+# 安装高频办公文档、PDF、表格与图表 Python 库
+RUN pip install --no-cache-dir -i https://pypi.tuna.tsinghua.edu.cn/simple \
+      pypdf \
+      pymupdf \
+      pdfplumber \
+      reportlab \
+      fonttools \
+      openpyxl \
+      xlrd \
+      xlsxwriter \
+      python-docx \
+      python-pptx \
+      pandas \
+      numpy \
+      scipy \
+      matplotlib \
+      seaborn \
+      pillow \
+      beautifulsoup4 \
+      requests \
+      lxml \
+      tabulate \
+      markdown \
+      jinja2
+
+# 预配置 matplotlib 默认中文字体，避免中文图表出现方框乱码
+RUN mkdir -p /etc/matplotlib && \
+    printf "font.sans-serif : Noto Sans CJK SC, WenQuanYi Zen Hei, DejaVu Sans\naxes.unicode_minus : False\n" > /etc/matplotlib/matplotlibrc
+
+ENV MATPLOTLIBRC=/etc/matplotlib/matplotlibrc
+
+RUN groupadd -g 1000 sandbox && \
+    useradd -u 1000 -g 1000 -d /tmp -s /bin/bash -M sandbox && \
+    if [ -f /usr/lib/libreoffice/program/bootstraprc ]; then \
+      sed -i 's|^UserInstallation=.*|UserInstallation=file:///tmp/.libreoffice|' /usr/lib/libreoffice/program/bootstraprc; \
+    fi && \
+    mkdir -p /workspace /opt/skill-packages && \
+    chown -R 1000:1000 /workspace /opt/skill-packages
+
+WORKDIR /workspace
