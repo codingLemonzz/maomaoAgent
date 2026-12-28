@@ -6,6 +6,7 @@
   </p>
   <p>
     <a href="README.md">简体中文</a> ·
+    <a href="#screenshots">Screenshots</a> ·
     <a href="#why-maomaoagent-vs-native-dsh">vs Native DSH</a> ·
     <a href="#key-capabilities">Capabilities</a> ·
     <a href="#quick-start">Quick Start</a> ·
@@ -22,6 +23,22 @@
 It combines two proven foundations in a clean **Control Plane + Execution Plane** architecture:
 - **Control Plane (Java 21 / Spring Boot)**: Built on **[RuoYi-Vue-Plus 6.x](https://gitee.com/dromara/RuoYi-Vue-Plus)**, natively inheriting enterprise organization trees (departments, roles, users), Sa-Token RBAC, MinIO/S3 object storage, and an admin console to govern **Main/Sub Agents, Skills, MCP servers, LLM endpoints/keys, session history, and billing**.
 - **Execution Plane (Node.js 22 / TypeScript)**: Built around **[DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness)** autonomous orchestration concepts (`dsh-enterprise-gateway`), supporting OpenAI/DeepSeek-compatible models, DSH SDK bridge plugins, multi-step tool execution, sub-agent delegation, isolated Docker sandboxes, safe gateway-side async polling, and streaming artifact delivery.
+
+---
+
+## Screenshots
+
+| AI Workbench (Multi-Main-Agent / Personal Memory / Incognito) | Operations Dashboard (Trends & Resource Overview) |
+| :---: | :---: |
+| ![AI Workbench](docs/screenshots/workspace.png) | ![Operations Dashboard](docs/screenshots/dashboard.png) |
+
+| Multi-Agent Governance & Publishing (A2A / SSE / MCP) | Token Usage & Cost Analytics (Dept / User / Model) |
+| :---: | :---: |
+| ![Multi-Agent Governance](docs/screenshots/agent-manage.png) | ![Token Usage Analytics](docs/screenshots/usage.png) |
+
+| One-Click Branding & Manual Drag-Crop Logo | Unified Login Portal (Dynamic Branding) |
+| :---: | :---: |
+| ![Branding & Appearance](docs/screenshots/branding.png) | ![Login Page](docs/screenshots/login.png) |
 
 ---
 
@@ -50,6 +67,7 @@ Native **DeepSeek Harness (DSH)** excels as a local autonomous agent runtime for
 - **Standard External Publishing**: Expose any authorized Agent to downstream apps via **A2A**, **HTTP_SSE**, or **MCP** with API key auth, RPM rate limits, and attachment support.
 - **Isolated Sandboxes & Rich Artifacts**: `local` (dev) and `docker` (production) sandboxes, managed Python deps, verified Skill ZIP mounting, 100MB uploads with progress/cancel, turn-grouped workspace files, SHA-256 artifact verification, and online preview.
 - **Observability & Operations**: Live thinking/plan/progress timelines, per-user long-term memory, read-only enterprise session sharing, Token/cost breakdown, Badcase review queue, and config version snapshots.
+- **White-Label Branding & Appearance**: One-click customization of project name, subtitle, and 1:1 manually drag-cropped Logo under **System Management → Brand & Appearance**, updating login, sidebar, workbench, share links, and browser favicon in real time with one-click reset.
 
 ---
 
@@ -69,7 +87,7 @@ podman compose up -d --build
 ```
 
 1. Open `http://127.0.0.1:8088` (default admin: `admin` / `admin123` — **change immediately after first login**).
-2. Go to **Multi-Agent Platform → Model Management** to configure your OpenAI/DeepSeek-compatible `Base URL` and `API Key`.
+2. Go to **Multi-Agent Management → Model Management** to configure your OpenAI/DeepSeek-compatible `Base URL` and `API Key`, then open **AI Workbench** directly from the left sidebar.
 3. Optionally copy `.env.example` to `.env` if you want to set global fallback `LLM_*` values or customize ports/passwords (Admin Console model settings always take precedence over `.env`).
 
 ### Option 2: Local Development

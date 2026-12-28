@@ -6,6 +6,7 @@
   </p>
   <p>
     <a href="README_EN.md">English</a> ·
+    <a href="#界面预览">界面预览</a> ·
     <a href="#为什么选择-maomaoagent对比原生-dsh">对比原生 DSH</a> ·
     <a href="#核心能力">核心能力</a> ·
     <a href="#系统架构">系统架构</a> ·
@@ -23,6 +24,22 @@
 本项目采用 **「控制面 + 执行面」** 分离架构：
 - **企业级控制面（Java / Spring Boot）**：基于成熟的开源企业级框架 **[RuoYi-Vue-Plus 6.x](https://gitee.com/dromara/RuoYi-Vue-Plus)** 构建，天然复用完善的组织架构（部门/岗位/角色/用户）、Sa-Token 认证鉴权、OSS 对象存储与后台管理体系，对 **主脑 / 子 Agent、Skill 技能包、MCP 服务、模型密钥、历史会话与成本用量** 进行统一纳管与精细化隔离。
 - **自主编排执行面（Node.js / TypeScript）**：基于 **[DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness)** 协议理念与自主编排模式构建企业级执行网关 `dsh-enterprise-gateway`，兼容 OpenAI / DeepSeek 模型与 DSH SDK 插件桥接，原生支持多轮自主工具调用、子 Agent 委派、Docker 隔离沙箱执行、异步长任务轮询与文件产物回传。
+
+---
+
+## 界面预览
+
+| AI 智能工作台（多主脑切换 / 个人记忆 / 无痕会话） | 管理后台首页（运营数据概览与趋势大盘） |
+| :---: | :---: |
+| ![AI 智能工作台](docs/screenshots/workspace.png) | ![运营数据概览](docs/screenshots/dashboard.png) |
+
+| 多 Agent 编排、4 级权限与对外发布（A2A / SSE / MCP） | Token 消耗与成本统计（按部门 / 用户 / 模型多维分析） |
+| :---: | :---: |
+| ![多 Agent 管理](docs/screenshots/agent-manage.png) | ![Token 消耗统计](docs/screenshots/usage.png) |
+
+| 系统品牌与外观定制（手动拖拽裁剪 Logo / 实时多场景预览） | 统一登录入口（支持动态品牌名称与 Logo） |
+| :---: | :---: |
+| ![品牌与外观定制](docs/screenshots/branding.png) | ![统一登录入口](docs/screenshots/login.png) |
 
 ---
 
@@ -69,6 +86,8 @@
 - **全过程可观测与运营闭环**
   - 实时展示思考过程、计划进度（TodoPanel）、通用异步任务进度条、执行轨迹时间线、TTFT / 吞吐率 / 上下文占用与缓存命中率。
   - 后台提供**历史会话审计**、**Token 消耗与成本统计（按部门/用户/模型/多来源拆解）**、**用户反馈与 Badcase 处理闭环**、**Agent & Skill 配置版本快照与一键回滚**。
+- **企业品牌白标与一键外观定制**
+  - 管理后台内置「系统管理 → 品牌与外观」，支持上传图片前**手动拖拽、缩放与旋转裁剪 1:1 Logo**，自定义项目全称、简称与英文副标语，保存后登录页、白色侧边栏、AI 工作台、分享页与浏览器标签页全站实时生效，并支持一键恢复默认。
 
 ---
 
@@ -118,7 +137,8 @@ multi-agent-workbench/
 ├── sql/
 │   └── init.sql                 # 唯一全量初始化 SQL（MySQL 8.0+，一键导入即用）
 ├── docs/
-│   └── maomao-logo.png          # MaoMaoAgent 品牌图标
+│   ├── maomao-logo.png          # MaoMaoAgent 默认品牌图标
+│   └── screenshots/             # 系统核心页面界面预览截图
 ├── docker-compose.yml           # Docker / Podman 通用一键编排（MySQL / Redis / MinIO / 全栈服务）
 ├── .env.example                 # 可选环境变量模板
 ├── THIRD_PARTY_NOTICES.md       # 开源组件与上游协议致谢清单
@@ -151,7 +171,7 @@ multi-agent-workbench/
 2. **访问系统并配置大模型**
    - 浏览器打开：`http://127.0.0.1:8088`
    - 默认管理员账号：`admin` / `admin123`（**首次登录后请立即修改密码**）
-   - 登录后进入 **「多Agent平台 → 模型管理」**，编辑或新增模型并填入你的 `Base URL` 与 `API Key`（兼容 DeepSeek / 通义千问 / OpenAI / 本地 vLLM / Ollama 等所有 OpenAI 兼容协议），保存后即可直接进入 **AI 工作台** 开始对话。
+   - 登录后进入 **「多Agent管理 → 模型管理」**，编辑或新增模型并填入你的 `Base URL` 与 `API Key`（兼容 DeepSeek / 通义千问 / OpenAI / 本地 vLLM / Ollama 等所有 OpenAI 兼容协议），保存后即可直接点击左侧菜单 **「AI工作台」** 开始对话。
    - 如需通过环境变量预设全局兜底模型或自定义端口/密码，可按需 `cp .env.example .env` 修改（后台「模型管理」配置的密钥与地址优先级高于 `.env`）。
 
 ---
